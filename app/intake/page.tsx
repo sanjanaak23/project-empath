@@ -25,16 +25,19 @@ function StepOne({ onNext, data }: { onNext: (d: StepData) => void; data: StepDa
     onNext(form);
   };
 
+  // 🔧 FIX: define the shape of each field, with key as a union of the allowed form keys
+  const fields: { label: string; key: keyof typeof form; type: string; placeholder: string }[] = [
+    { label: 'Full Name *', key: 'fullName', type: 'text', placeholder: 'Your full name' },
+    { label: 'Email *', key: 'email', type: 'email', placeholder: 'your@email.com' },
+    { label: 'Phone Number *', key: 'phone', type: 'tel', placeholder: '(555) 123-4567' },
+  ];
+
   return (
     <motion.form key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
       onSubmit={handleSubmit} className="rounded-3xl p-8 space-y-5"
       style={{ background: '#FDFAF5', border: '1px solid #EDE0C8', boxShadow: '0 8px 32px rgba(62,39,35,0.1)' }}>
       <h2 className="font-display text-2xl font-light" style={{ color: '#2A1A12' }}>Personal Information</h2>
-      {[
-        { label: 'Full Name *', key: 'fullName', type: 'text', placeholder: 'Your full name' },
-        { label: 'Email *', key: 'email', type: 'email', placeholder: 'your@email.com' },
-        { label: 'Phone Number *', key: 'phone', type: 'tel', placeholder: '(555) 123-4567' },
-      ].map(f => (
+      {fields.map(f => (
         <div key={f.key}>
           <label className="block font-body text-sm font-medium mb-1" style={{ color: '#2A1A12' }}>{f.label}</label>
           <input type={f.type} value={form[f.key]} placeholder={f.placeholder}

@@ -68,7 +68,7 @@ Together, we'll slow down enough to hear what your burnout is asking for, rebuil
 export default function SpecialtyPage() {
   const params = useParams();
   const slug   = params?.slug as string;
-  const refs   = useRef<Record<string, HTMLDivElement | null>>({});
+  const refs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
     if (slug && refs.current[slug]) {

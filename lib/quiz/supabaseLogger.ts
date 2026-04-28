@@ -126,7 +126,8 @@ export async function fetchSessionHistory(): Promise<QuizHistoryEntry[]> {
       return [];
     }
 
-    return data ?? [];
+    // 🔧 FIX: robust type assertion to satisfy TypeScript
+    return (data as unknown as QuizHistoryEntry[]) ?? [];
   } catch {
     return [];
   }

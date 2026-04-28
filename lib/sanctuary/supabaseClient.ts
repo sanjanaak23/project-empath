@@ -6,7 +6,7 @@
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
-// Guard against missing env vars (SSR / misconfigured .env.local)
+// Module-level guard for early failure (optional but keeps the error message obvious)
 const supabaseUrl  = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -22,6 +22,13 @@ let _supabase: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient {
   if (!_supabase) {
+    // TypeScript still sees supabaseUrl/supabaseAnon as `string | undefined` inside this function,
+    // so we re-check (or use non-null assertion). Re-checking is safer.
+    if (!supabaseUrl || !supabaseAnon) {
+      throw new Error(
+        '[Sanctuary] Supabase environment variables are missing. Check your .env.local file.'
+      );
+    }
     _supabase = createClient(supabaseUrl, supabaseAnon, {
       realtime: {
         params: {
